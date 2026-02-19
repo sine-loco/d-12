@@ -1,3 +1,10 @@
+.idea/
+.vscode/
+
+build/*
+
+*.out
+
 # Prerequisites
 *.d
  
