@@ -10,7 +10,6 @@
 #include "input.h"
 
 
-
 int count_neighbors(int current[HEIGHT][WIDTH], int y, int x) {
     int count = 0;
     for (int i = -1; i <= 1; i++) {
@@ -52,28 +51,25 @@ int load_initial_state(int current[HEIGHT][WIDTH]) {
     return 0;
 }
 
-// Заполняет поле случайными живыми и мертвыми клетками
 void generate_random_state(int current[HEIGHT][WIDTH]) {
     srand(time(NULL));
     for (int i = 0; i < HEIGHT; i++) {
         for (int j = 0; j < WIDTH; j++) {
-            current[i][j] = rand() % 2; // 0 или 1
+            current[i][j] = rand() % 2;
         }
     }
 }
 
 
 
-
-
 int main() {
     int current[HEIGHT][WIDTH];
     int next[HEIGHT][WIDTH];
-    long delay = 100000;
+    long delay = 100;
     int exit_flag = 0;
 
     // Пытаемся считать из stdin, если данных нет — генерируем рандом
-    if (load_initial_state(current) != 0) {
+    if (read_initial_matrix(current) != 0) {
         generate_random_state(current);
     }
 
@@ -86,8 +82,8 @@ int main() {
         draw_current(current);                  // Отрисовка текущего поколения
         compute_next_gen(current, next);        // Расчет следующего поколения
         copy_current(next, current);            // Обновление основного массива
-        exit_flag = handle_input(&delay);       // Опрос клавиш управления
-        usleep(delay);                          // Задержка между кадрами
+        exit_flag = read_controls(&delay);      // Опрос клавиш управления
+        napms(delay);                           // Задержка между кадрами
     } while (!exit_flag);
 
     cleanup_visuals();                          // Возврат терминала в обычный режим
